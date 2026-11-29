@@ -21,11 +21,12 @@ from src.config import ROOT, settings
 from src.generation import pipeline
 
 log = logging.getLogger("faq.api")
-if not log.handlers:  # uvicorn only configures its own loggers
+_root = logging.getLogger("faq")  # parent of faq.api and faq.pipeline (reason codes, never user text)
+if not _root.handlers:  # uvicorn only configures its own loggers
     _h = logging.StreamHandler()
     _h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
-    log.addHandler(_h)
-    log.setLevel(logging.INFO)
+    _root.addHandler(_h)
+    _root.setLevel(logging.INFO)
 
 RATE_LIMIT = 30          # requests ...
 RATE_WINDOW_SECONDS = 60  # ... per window, per client IP
