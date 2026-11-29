@@ -3,5 +3,9 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "ui"
+  "outputDirectory": "ui",
+  "rewrites": [
+    { "source": "/chat", "destination": "https://growchatbot-bvuo.onrender.com/chat" },
+    { "source": "/health", "destination": "https://growchatbot-bvuo.onrender.com/health" }
+  ]
 }
