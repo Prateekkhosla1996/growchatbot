@@ -162,3 +162,5 @@ expected value goes stale.
 - **Rule-based guards:** intent and PII detection are keyword/regex rules plus an LLM check for ambiguous
   questions. Unusual phrasings can slip through or be over-refused; extend `tests/eval_set.json` when you find one.
 - **Rate limit and logs:** the API's per-IP limiter (30 requests/minute) is in memory and resets on restart.
+#   g r o w c h a t b o t  
+ 
