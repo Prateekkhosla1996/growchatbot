@@ -1,3 +1,13 @@
+---
+title: HDFC MF FAQ Assistant
+emoji: 📈
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # HDFC Mutual Fund FAQ Assistant
 
 A facts-only FAQ chatbot for HDFC Mutual Fund schemes, built as a RAG demo. It answers questions like
@@ -12,6 +22,7 @@ pages**. Every answer has one source link and a "last updated" date. It never gi
 | [architecture.md](architecture.md) | System design and module contracts |
 | [implementation.md](implementation.md) | Phase-by-phase build plan |
 | [DEMO.md](DEMO.md) | 5-minute demo script |
+| [DEPLOY.md](DEPLOY.md) | Production deployment (Hugging Face Space + Vercel) |
 | [eval_report.md](eval_report.md) | Latest live evaluation results |
 
 ---
