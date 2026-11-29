@@ -1,0 +1,11 @@
+# Render Blueprint: New -> Blueprint -> pick this GitHub repo. Render builds the Dockerfile.
+services:
+  - type: web
+    name: growchatbot
+    runtime: docker
+    plan: free            # 512 MB RAM is enough: the app uses ~240 MB with ONNX embeddings
+    healthCheckPath: /health
+    autoDeploy: true      # redeploys on every push to the default branch
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false       # you enter the value in the Render dashboard; it is never in the repo

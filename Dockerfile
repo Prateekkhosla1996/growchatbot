@@ -1,21 +1,20 @@
 # HDFC MF FAQ Assistant - backend + UI in one container.
-# Works on Hugging Face Spaces (Docker SDK, port 7860), Render, Railway, Fly, or plain Docker.
-# Needs >= 1 GB RAM (PyTorch + MiniLM + ChromaDB). Set GROQ_API_KEY as a runtime secret.
+# Runs on Render, Hugging Face Spaces (Docker SDK), Railway, Fly, or plain Docker.
+# Embeddings use ONNX Runtime (no PyTorch): ~240 MB RAM, so a 512 MB free tier is enough.
+# Set GROQ_API_KEY as a runtime secret.
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    HF_HUB_DISABLE_SYMLINKS_WARNING=1
+    EMBEDDING_BACKEND=onnx
 
 # Non-root user (required by Hugging Face Spaces, good practice elsewhere).
 RUN useradd -m -u 1000 appuser
 WORKDIR /app
 
-# CPU-only PyTorch first: keeps the image far smaller than the default CUDA build.
-RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+COPY requirements-prod.txt .
+RUN pip install -r requirements-prod.txt
 
 COPY --chown=appuser:appuser config.yaml ./
 COPY --chown=appuser:appuser src ./src
@@ -25,12 +24,12 @@ USER appuser
 ENV HOME=/home/appuser
 
 # Build the knowledge base at image build time: fetch the 5 allow-listed pages, chunk,
-# embed (this also downloads and caches the MiniLM model). Rebuild the image to refresh data.
+# embed (this also downloads and caches the MiniLM ONNX model). Rebuild to refresh data.
 RUN python -m src.loading.run \
  && python -m src.chunking.run \
  && python -m src.embedding.run --reset
 
 ENV PORT=7860
 EXPOSE 7860
-# --proxy-headers: behind Vercel/Spaces proxies the per-IP rate limit must see the real client IP.
+# --proxy-headers: behind Vercel/Render/Spaces proxies the per-IP rate limit must see the real client IP.
 CMD ["sh", "-c", "uvicorn src.api.main:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]

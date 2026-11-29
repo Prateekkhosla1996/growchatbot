@@ -22,7 +22,7 @@ pages**. Every answer has one source link and a "last updated" date. It never gi
 | [architecture.md](architecture.md) | System design and module contracts |
 | [implementation.md](implementation.md) | Phase-by-phase build plan |
 | [DEMO.md](DEMO.md) | 5-minute demo script |
-| [DEPLOY.md](DEPLOY.md) | Production deployment (Hugging Face Space + Vercel) |
+| [DEPLOY.md](DEPLOY.md) | Production deployment (Render backend + optional Vercel UI) |
 | [eval_report.md](eval_report.md) | Latest live evaluation results |
 
 ---
@@ -134,7 +134,7 @@ Everything lives in [config.yaml](config.yaml); secrets only in `.env` (git-igno
 ## Tests and evaluation
 
 ```powershell
-python -m pytest tests -q          # 238 offline tests (LLM mocked), ~15 s
+python -m pytest tests -q          # 239 offline tests (LLM mocked), ~20 s
 python -m tests.run_eval           # live evaluation: 44 questions through real Groq -> eval_report.md
 ```
 

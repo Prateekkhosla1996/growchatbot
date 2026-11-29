@@ -1,13 +1,17 @@
 """Phase 3: ChromaDB persistent store."""
 from __future__ import annotations
 
+import os
+
 import chromadb
 
 from src.config import ROOT, settings
 
 
 def get_client() -> "chromadb.ClientAPI":
-    return chromadb.PersistentClient(path=str(ROOT / settings.chroma.path))
+    # CHROMA_PATH lets a second index (e.g. the ONNX one) live beside the default for testing.
+    path = os.getenv("CHROMA_PATH")
+    return chromadb.PersistentClient(path=str(ROOT / (path or settings.chroma.path)))
 
 
 def get_collection(client=None):
