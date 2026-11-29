@@ -1,0 +1,42 @@
+# Single source of truth for URLs, model IDs and thresholds.
+pages:
+  - url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+    slug: hdfc-amc
+    scheme: HDFC Mutual Fund
+    page_type: amc
+  - url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    slug: hdfc-large-cap
+    scheme: HDFC Large Cap Fund Direct Growth
+    page_type: scheme
+  - url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+    slug: hdfc-flexi-cap
+    scheme: HDFC Flexi Cap Direct Plan Growth
+    page_type: scheme
+  - url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+    slug: hdfc-elss
+    scheme: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    page_type: scheme
+  - url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    slug: hdfc-mid-cap
+    scheme: HDFC Mid Cap Fund Direct Growth
+    page_type: scheme
+
+loading:
+  user_agent: "HDFC-MF-FAQ-Demo/0.1 (educational prototype; 5 fixed pages only)"
+  timeout_seconds: 15
+  retries: 2
+  raw_dir: data/raw
+  clean_dir: data/clean
+
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+chroma:
+  path: chroma_db
+  collection: hdfc_mf_faq
+retrieval:
+  top_k: 4
+  min_similarity: 0.25   # tuned in Phase 4: off-topic max 0.19, lowest valid query 0.285
+llm:
+  provider: groq
+  model: qwen/qwen3.8-27b   # unverified on Groq; confirm in Phase 6
+  temperature: 0.1
+  max_tokens: 200
