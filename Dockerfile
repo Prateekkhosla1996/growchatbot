@@ -12,6 +12,8 @@ ENV PYTHONUNBUFFERED=1 \
 # Non-root user (required by Hugging Face Spaces, good practice elsewhere).
 RUN useradd -m -u 1000 appuser
 WORKDIR /app
+# The app writes data/ and chroma_db/ under /app at build time, so appuser must own the folder.
+RUN chown appuser:appuser /app
 
 COPY requirements-prod.txt .
 RUN pip install -r requirements-prod.txt
